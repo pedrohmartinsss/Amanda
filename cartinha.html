@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Para o Amor da Minha Vida</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom right, #ffd6e0, #ffe2f0);
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 100px auto 40px;
+            padding: 20px;
+            background-color: #ffffffd9;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d6336c;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .letter {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #444;
+            white-space: pre-wrap;
+            border-left: 4px solid #d6336c;
+            padding-left: 15px;
+            min-height: 200px;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b81;
+            font-size: 24px;
+            animation: floatHearts 8s linear infinite;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .gallery {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .audio-controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .audio-controls button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #d6336c;
+            color: white;
+            font-size: 1em;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .audio-controls button:hover {
+            background-color: #b92e5c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Corações animados -->
+    <div class="heart" style="top: 90%; left: 10%;">❤️</div>
+    <div class="heart" style="top: 92%; left: 30%;">💗</div>
+    <div class="heart" style="top: 95%; left: 50%;">💖</div>
+    <div class="heart" style="top: 93%; left: 70%;">💘</div>
+    <div class="heart" style="top: 97%; left: 90%;">💕</div>
+
+    <!-- Música de fundo -->
+    <audio id="musica" loop>
+        <source src="Eu te amo.mp3" type="audio/mp3">
+        Seu navegador não suporta áudio HTML5.
+    </audio>
+
+    <div class="container">
+        <h1>Minha Carta para Você ❤️</h1>
+
+        <div class="audio-controls">
+            <button onclick="toggleMusica()">▶️ Play / ⏸️ Pause Música</button>
+        </div>
+
+        <div class="letter" id="carta"></div>
+
+        <!-- Galeria de fotos -->
+        <div class="gallery">
+            <img src="Foto1.jpeg" alt="Nosso momento 1">
+            <img src="Foto2.jpeg" alt="Nosso momento 2">
+            <img src="Foto3.jpeg" alt="Nosso momento 3">
+        </div>
+
+        <footer>Com amor, Pedro Henrique Martins</footer>
+    </div>
+
+    <script>
+        const texto = `Oi meu amor,
+
+Hoje é Dia dos Namorados, infelizmente não estamos juntos, mas eu quero te lembrar o quanto você é especial pra mim. 💖
+
+Cada dia ao seu lado sempre foi muito especial, ficar longe de ti tem sido uma dor enorme, eu realmente sinto a sua falta e fico muito feliz de poder te ver hoje. Seu sorriso é meu refúgio, sua voz é minha paz.
+
+Obrigado por ser meu amor e me dar essa oportunidade de poder te amar, minha melhor amiga, e a razão do meu coração bater mais forte. Eu te amo, ontem, hoje e para sempre.
+
+Com todo o meu amor,`;
+
+        let i = 0;
+        const carta = document.getElementById("carta");
+
+        function escrever() {
+            if (i < texto.length) {
+                carta.innerHTML += texto.charAt(i);
+                i++;
+                setTimeout(escrever, 50);
+            }
+        }
+
+        escrever();
+
+        function toggleMusica() {
+            const musica = document.getElementById("musica");
+            if (musica.paused) {
+                musica.play();
+            } else {
+                musica.pause();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
